@@ -5,6 +5,7 @@ const quantidadeInput = document.getElementById("quantidade");
 const modificadorInput = document.getElementById("modificador");
 const resultado = document.getElementById("resultado");
 const listaHistorico = document.getElementById("lista-historico");
+const botaoLimpar = document.getElementById("limpar-historico");
 
 // envio do formulário
 formulario.addEventListener("submit", function (evento) {
@@ -61,10 +62,23 @@ formulario.addEventListener("submit", function (evento) {
   // adicionar o histórico
   const item = document.createElement("li");
   item.textContent = resultado.textContent;
+
+  // cor no histórico para crítico e falha crítica
+  if (resultado.classList.contains("critico")) {
+    item.classList.add("critico");
+  } else if (resultado.classList.contains("falha-critica")) {
+    item.classList.add("falha-critica");
+  }
+
   listaHistorico.prepend(item);
 
   // manter só os 10 últimos resultados
   if (listaHistorico.children.length > 10) {
     listaHistorico.lastElementChild.remove();
   }
+});
+
+// limpar o histórico
+botaoLimpar.addEventListener("click", function () {
+  listaHistorico.innerHTML = "";
 });

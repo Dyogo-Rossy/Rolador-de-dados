@@ -147,3 +147,7 @@ button:hover {
     min-height: auto;
   }
 }
+
+#limpar-historico {
+  margin-bottom: 15px;
+}
