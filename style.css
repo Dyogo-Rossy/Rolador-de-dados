@@ -9,3 +9,45 @@
     color: rgb(177, 62, 62);
     font-weight: bold;
 }
+
+/* cores do tema do site */
+/* Variável das cores (super importante aprendi isso agora.) */
+:root {
+  --fundo: #44325f;
+  --fundo-claro: #2a2038;
+  --dourado: #c4a540;
+  --texto: #c0bfbc;
+}
+
+/* estilo geral */
+body {
+  margin: 0;
+  background-color: var(--fundo);
+  color: var(--texto);
+  font-family: Georgia, serif;
+}
+
+/* cabeçalho e o menu */
+header {
+  background-color: var(--fundo-claro);
+  text-align: center;
+  padding: 20px;
+  border-bottom: 4px solid var(--dourado);
+}
+
+h1, h2 {
+  color: var(--dourado);
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  list-style: none;
+  padding: 0;
+}
+
+nav a {
+  color: var(--texto);
+  text-decoration: none;
+}
