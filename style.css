@@ -1,22 +1,24 @@
-/* Cor quando for dado crítico (o valor extremo) */
-.critico {
-    color: rgb(62, 177, 62);
-    font-weight: bold;
-}
-
-/* Cor quando for dado falha críticaa (o menor valor) */
-.falha-critica {
-    color: rgb(177, 62, 62);
-    font-weight: bold;
-}
-
-/* cores do tema do site */
-/* Variável das cores (super importante aprendi isso agora.) */
+/* cores do tema do site (mudar tudo por aqui é mais fácil, descobri isso agora) */
 :root {
   --fundo: #44325f;
   --fundo-claro: #2a2038;
   --dourado: #c4a540;
+  --dourado-claro: #f0cd5a;
   --texto: #c0bfbc;
+  --critico: rgb(62, 177, 62);
+  --falha: rgb(177, 62, 62);
+}
+
+/* Cor quando for dado crítico (o valor extremo) */
+.critico {
+  color: var(--critico);
+  font-weight: bold;
+}
+
+/* Cor quando for dado falha crítica (o menor valor) */
+.falha-critica {
+  color: var(--falha);
+  font-weight: bold;
 }
 
 /* estilo geral */
@@ -50,4 +52,81 @@ nav ul {
 nav a {
   color: var(--texto);
   text-decoration: none;
+}
+
+/* conteúdo principal */
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* seção de histórico, como funciona e tal */
+section {
+  background-color: var(--fundo-claro);
+  border: 2px solid var(--dourado);
+  border-radius: 5px;
+  padding: 30px;
+  margin-bottom: 40px;
+  min-height: 250px;
+}
+
+/* rolagem suave quando apertaa nos botões de navegação do menu */
+html {
+  scroll-behavior: smooth;
+}
+
+/* formulário */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 400px;
+}
+
+form div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+label {
+  color: var(--dourado);
+}
+
+select,
+input {
+  padding: 10px;
+  font-size: 1rem;
+  background-color: var(--fundo);
+  color: var(--texto);
+  border: 1px solid var(--dourado);
+  border-radius: 5px;
+}
+
+/* botão */
+button {
+  padding: 12px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  background-color: var(--dourado);
+  color: var(--fundo);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--dourado-claro);
+}
+
+/* resultado e histórico */
+#resultado {
+  font-size: 1.3rem;
+  margin-top: 20px;
+}
+
+#lista-historico {
+  padding-left: 20px;
+  line-height: 1.8;
 }
