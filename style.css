@@ -130,3 +130,23 @@ button:hover {
   padding-left: 20px;
   line-height: 1.8;
 }
+
+/* responsividade para outras telas*/
+@media (max-width: 600px) {
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  main {
+    padding: 10px;
+  }
+
+  section {
+    padding: 15px;
+    min-height: auto;
+  }
+
+  form {
+    max-width: 100%;
+  }
+}
