@@ -79,9 +79,19 @@ html {
 /* formulário */
 form {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: 15px;
-  max-width: 400px;
+}
+
+form div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1 1 150px;
+}
+
+button {
+  flex: 1 1 100%;
 }
 
 form div {
