@@ -45,6 +45,19 @@ formulario.addEventListener("submit", function (evento) {
     quantidade + "d" + lados + " [" + rolagens.join(", ") + "] " +
     sinal + " " + Math.abs(modificador) + " = " + total;
 
+  // crítico e falha crítica
+  resultado.classList.remove("critico", "falha-critica");
+
+   if (quantidade === 1) {
+    if (rolagens[0] === lados) {
+      resultado.textContent = resultado.textContent + " - Crítico!";
+      resultado.classList.add("critico");
+    } else if (rolagens[0] === 1) {
+      resultado.textContent = resultado.textContent + " - Falha crítica!";
+      resultado.classList.add("falha-critica");
+    }
+  }
+
   // adicionar o histórico
   const item = document.createElement("li");
   item.textContent = resultado.textContent;

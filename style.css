@@ -1,0 +1,11 @@
+/* Cor quando for dado crítico (o valor extremo) */
+.critico {
+    color: rgb(62, 177, 62);
+    font-weight: bold;
+}
+
+/* Cor quando for dado falha críticaa (o menor valor) */
+.falha-critica {
+    color: rgb(177, 62, 62);
+    font-weight: bold;
+}
