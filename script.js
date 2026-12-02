@@ -1,6 +1,8 @@
 // elemento do hmtl
 const formulario = document.getElementById("form-dado");
 const tipoDado = document.getElementById("tipo-dado");
+const quantidadeInput = document.getElementById("quantidade");
+const modificadorInput = document.getElementById("modificador");
 const resultado = document.getElementById("resultado");
 
 // envio do formulário
@@ -9,10 +11,36 @@ formulario.addEventListener("submit", function (evento) {
 
   // ler os dados
   const lados = Number(tipoDado.value);
+  const quantidade = Number(quantidadeInput.value);
+  const modificador = Number(modificadorInput.value);
+
+  // validação de numeros que nao são aceitos
+  if (quantidadeInput.value === "" || !Number.isInteger(quantidade) || quantidade < 1 || quantidade > 20) {
+    resultado.textContent = "Erro: a quantidade deve ser um número inteiro entre 1 e 20.";
+    return;
+  }
+
+  if (modificadorInput.value === "" || !Number.isInteger(modificador)) {
+    resultado.textContent = "Erro: o modificador deve ser um número inteiro (use 0 caso não tenha modificador).";
+    return;
+  }
 
   // sortear até o numero do dado
-  const numeroSorteado = Math.floor(Math.random() * lados) + 1;
+  let soma = 0;
+  const rolagens = [];
+
+  for (let i = 0; i < quantidade; i++) {
+    const numeroSorteado = Math.floor(Math.random() * lados) + 1;
+    rolagens.push(numeroSorteado);
+    soma = soma + numeroSorteado;
+  }
+
+  // calcular o total no modificador
+  const total = soma + modificador;
+  const sinal = modificador >= 0 ? "+" : "-";
 
   // mostrar na tela
-  resultado.textContent = "Você tirou: " + numeroSorteado;
+  resultado.textContent =
+    quantidade + "d" + lados + " [" + rolagens.join(", ") + "] " +
+    sinal + " " + Math.abs(modificador) + " = " + total;
 });
