@@ -71,7 +71,7 @@ section {
   min-height: 250px;
 }
 
-/* rolagem suave quando apertaa nos botões de navegação do menu */
+/* rolagem suave quando aperta nos botões de navegação do menu */
 html {
   scroll-behavior: smooth;
 }
@@ -90,16 +90,6 @@ form div {
   flex: 1 1 150px;
 }
 
-button {
-  flex: 1 1 100%;
-}
-
-form div {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
 label {
   color: var(--dourado);
 }
@@ -116,6 +106,7 @@ input {
 
 /* botão */
 button {
+  flex: 1 1 100%;
   padding: 12px;
   font-size: 1.1rem;
   font-weight: bold;
@@ -141,7 +132,7 @@ button:hover {
   line-height: 1.8;
 }
 
-/* responsividade para outras telas*/
+/* responsividade para outras telas */
 @media (max-width: 600px) {
   h1 {
     font-size: 1.6rem;
@@ -154,9 +145,5 @@ button:hover {
   section {
     padding: 15px;
     min-height: auto;
-  }
-
-  form {
-    max-width: 100%;
   }
 }
