@@ -4,6 +4,7 @@ const tipoDado = document.getElementById("tipo-dado");
 const quantidadeInput = document.getElementById("quantidade");
 const modificadorInput = document.getElementById("modificador");
 const resultado = document.getElementById("resultado");
+const listaHistorico = document.getElementById("lista-historico");
 
 // envio do formulário
 formulario.addEventListener("submit", function (evento) {
@@ -43,4 +44,14 @@ formulario.addEventListener("submit", function (evento) {
   resultado.textContent =
     quantidade + "d" + lados + " [" + rolagens.join(", ") + "] " +
     sinal + " " + Math.abs(modificador) + " = " + total;
+
+  // adicionar o histórico
+  const item = document.createElement("li");
+  item.textContent = resultado.textContent;
+  listaHistorico.prepend(item);
+
+  // manter só os 10 últimos resultados
+  if (listaHistorico.children.length > 10) {
+    listaHistorico.lastElementChild.remove();
+  }
 });
