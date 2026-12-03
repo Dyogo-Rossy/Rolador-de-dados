@@ -1,4 +1,4 @@
-// elemento do hmtl
+// elemento do html
 const formulario = document.getElementById("form-dado");
 const tipoDado = document.getElementById("tipo-dado");
 const quantidadeInput = document.getElementById("quantidade");
@@ -6,10 +6,14 @@ const modificadorInput = document.getElementById("modificador");
 const resultado = document.getElementById("resultado");
 const listaHistorico = document.getElementById("lista-historico");
 const botaoLimpar = document.getElementById("limpar-historico");
+const formEmail = document.getElementById("form-email");
+const emailInput = document.getElementById("email");
+const mensagemEmail = document.getElementById("mensagem-email");
 
 // envio do formulário
 formulario.addEventListener("submit", function (evento) {
   evento.preventDefault(); // impedir a página de recarregar
+  resultado.classList.remove("critico", "falha-critica");
 
   // ler os dados
   const lados = Number(tipoDado.value);
@@ -47,9 +51,7 @@ formulario.addEventListener("submit", function (evento) {
     sinal + " " + Math.abs(modificador) + " = " + total;
 
   // crítico e falha crítica
-  resultado.classList.remove("critico", "falha-critica");
-
-   if (quantidade === 1) {
+  if (quantidade === 1) {
     if (rolagens[0] === lados) {
       resultado.textContent = resultado.textContent + " - Crítico!";
       resultado.classList.add("critico");
@@ -81,4 +83,24 @@ formulario.addEventListener("submit", function (evento) {
 // limpar o histórico
 botaoLimpar.addEventListener("click", function () {
   listaHistorico.innerHTML = "";
+});
+
+// formulário de e-mail
+formEmail.addEventListener("submit", function (evento) {
+  evento.preventDefault();
+
+  const email = emailInput.value.trim();
+
+  // validação do e-mail pra receber a novidade
+  if (email === "" || !email.includes("@") || !email.includes(".")) {
+    mensagemEmail.textContent = "Erro: digite um e-mail válido (ex.: nome@exemplo.com).";
+    mensagemEmail.classList.remove("critico");
+    mensagemEmail.classList.add("falha-critica");
+    return;
+  }
+
+  mensagemEmail.textContent = "Obrigado! Você receberá as novidades em " + email + ".";
+  mensagemEmail.classList.remove("falha-critica");
+  mensagemEmail.classList.add("critico");
+  formEmail.reset();
 });
